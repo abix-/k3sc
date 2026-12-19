@@ -1,0 +1,12 @@
+default = "k3sc"
+
+[target.k3sc]
+kind = "go"
+go_package = "."
+output_name = "k3sc.exe"
+lock = "stop"
+dest = "~/bin"
+checks = [
+    "go vet ./...",
+    "go test ./...",
+]
