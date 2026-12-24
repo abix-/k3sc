@@ -6,10 +6,11 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl ca-certificates git build-essential pkg-config iproute2 \
     libssl-dev unzip jq python3 python3-pip && \
+    dpkg --compare-versions "$(dpkg-query -W -f='${Version}' ca-certificates)" ge 20260816ubuntu0.24.04.1 && \
     rm -rf /var/lib/apt/lists/*
 
 # python deps for timberbot
-RUN pip3 install --break-system-packages requests toons
+RUN pip3 install --break-system-packages requests toons 'certifi>=2026.10.19'
 
 # node.js 22 LTS
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
@@ -17,7 +18,10 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
     rm -rf /var/lib/apt/lists/*
 
 # claude code CLI + codex CLI
-RUN npm install -g @anthropic-ai/claude-code@2.1.80 @openai/codex@0.116.0
+RUN npm install -g @anthropic-ai/claude-code@2.1.303 @openai/codex@0.116.0
+
+COPY check-tls.cjs /usr/local/lib/k3sc-check-tls.cjs
+RUN node /usr/local/lib/k3sc-check-tls.cjs
 
 # github CLI
 RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \

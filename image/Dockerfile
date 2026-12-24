@@ -5,6 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # system deps
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl ca-certificates git jq iproute2 && \
+    dpkg --compare-versions "$(dpkg-query -W -f='${Version}' ca-certificates)" ge 20260816ubuntu0.24.04.1 && \
     rm -rf /var/lib/apt/lists/*
 
 # node.js 22 LTS
@@ -14,6 +15,9 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
 
 # claude code CLI + codex CLI
 RUN npm install -g @anthropic-ai/claude-code@latest @openai/codex@latest
+
+COPY check-tls.cjs /usr/local/lib/k3sc-check-tls.cjs
+RUN node /usr/local/lib/k3sc-check-tls.cjs
 
 # github CLI
 RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
