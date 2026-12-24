@@ -42,7 +42,7 @@ Windows-side PR review can also be reserved on demand. `k3sc take --worker claud
 | `k3sc logs [repo] [issue]` | View agent pod logs (summary or repo-scoped per-issue) |
 | `k3sc logs -f [repo] [issue]` | Follow logs live |
 | `k3sc deploy` | Build container image and apply k8s manifests |
-| `k3sc cargo-lock [args]` | Serialize cargo builds with a file lock (`run` auto-builds first) |
+| `k3sc cargo-lock [args]` | Serialize Cargo commands; Cargo builds selected test/run targets once under the lock |
 | `k3sc kill <issue>` | Kill running agent job and reset GitHub claim |
 | `k3sc reset <issue>` | Remove orphaned GitHub claim (no k8s changes) |
 | `k3sc pause` | Scale operator to 0 replicas |
