@@ -10,6 +10,7 @@ on:
     inputs:
       stages:
         description: "Comma-separated stages: lint,test,build,release,all,auto"
+        type: string
         required: false
         default: "auto"
 
