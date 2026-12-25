@@ -4,10 +4,17 @@ on:
   push:
     branches: [main, master, dev]
     tags: ["v*"]
+    paths-ignore: ["**/*.md", "docs/**", "LICENSE*"]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      stages:
+        description: "Comma-separated stages: lint,test,build,release,all,auto"
+        required: false
+        default: "auto"
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -19,10 +26,11 @@ jobs:
       - name: Run DRY rig CI pipeline
         shell: pwsh
         run: |
+          $stages = if ($env:INPUT_STAGES) { $env:INPUT_STAGES } else { 'auto' }
           if ($env:GITHUB_REF -like 'refs/tags/v*') {
-            rig ci run --mode release --push-wiki --publish-release --repo abix/k3sc
+            rig ci run --mode release --stages $stages --push-wiki --publish-release --keep-builds 7 --repo abix/k3sc
           } elseif ($env:GITHUB_EVENT_NAME -eq 'push' -and ($env:GITHUB_REF -eq 'refs/heads/main' -or $env:GITHUB_REF -eq 'refs/heads/master' -or $env:GITHUB_REF -eq 'refs/heads/dev')) {
-            rig ci run --mode main --push-wiki --publish-release --keep-builds 7 --repo abix/k3sc
+            rig ci run --mode main --stages $stages --push-wiki --publish-release --keep-builds 7 --repo abix/k3sc
           } else {
-            rig ci run --mode pr
+            rig ci run --mode pr --stages $stages --repo abix/k3sc
           }
