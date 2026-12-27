@@ -34,11 +34,11 @@ func runNext(cmd *cobra.Command, args []string) error {
 	}
 
 	type item struct {
-		kind string
-		repo string
-		num  int
+		kind  string
+		repo  string
+		num   int
 		title string
-		url  string
+		url   string
 	}
 
 	var candidates []item

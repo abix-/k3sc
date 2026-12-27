@@ -32,9 +32,9 @@ type criterionEstimates struct {
 }
 
 type benchResult struct {
-	key     string
-	baseNs  float64
-	currNs  float64
+	key      string
+	baseNs   float64
+	currNs   float64
 	deltaPct float64
 }
 

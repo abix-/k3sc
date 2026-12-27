@@ -11,9 +11,9 @@ import (
 	"github.com/abix-/k3sc/internal/k8s"
 	"github.com/abix-/k3sc/internal/tui"
 	"github.com/abix-/k3sc/internal/types"
-	batchv1 "k8s.io/api/batch/v1"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/spf13/cobra"
+	batchv1 "k8s.io/api/batch/v1"
 )
 
 var timberbotRounds int

@@ -21,8 +21,8 @@ const (
 	activeBlockLookback    = 2 * activeBlockDuration
 	scannerBufferSizeBytes = 16 * 1024 * 1024
 	blockWarningThreshold  = 0.8
-	activeBlockCacheName = "claude-active-block.json"
-	activeBlockCacheVer  = 2
+	activeBlockCacheName   = "claude-active-block.json"
+	activeBlockCacheVer    = 2
 )
 
 var providerPrefixes = []string{
@@ -111,14 +111,14 @@ type projectedUsage struct {
 }
 
 type modelPricing struct {
-	InputCostPerToken                    float64                         `json:"input_cost_per_token"`
-	OutputCostPerToken                   float64                         `json:"output_cost_per_token"`
-	CacheCreationInputTokenCost          float64                         `json:"cache_creation_input_token_cost"`
-	CacheReadInputTokenCost              float64                         `json:"cache_read_input_token_cost"`
-	InputCostPerTokenAbove200K           float64                         `json:"input_cost_per_token_above_200k_tokens"`
-	OutputCostPerTokenAbove200K          float64                         `json:"output_cost_per_token_above_200k_tokens"`
-	CacheCreationInputTokenCostAbove200K float64                         `json:"cache_creation_input_token_cost_above_200k_tokens"`
-	CacheReadInputTokenCostAbove200K     float64                         `json:"cache_read_input_token_cost_above_200k_tokens"`
+	InputCostPerToken                    float64                  `json:"input_cost_per_token"`
+	OutputCostPerToken                   float64                  `json:"output_cost_per_token"`
+	CacheCreationInputTokenCost          float64                  `json:"cache_creation_input_token_cost"`
+	CacheReadInputTokenCost              float64                  `json:"cache_read_input_token_cost"`
+	InputCostPerTokenAbove200K           float64                  `json:"input_cost_per_token_above_200k_tokens"`
+	OutputCostPerTokenAbove200K          float64                  `json:"output_cost_per_token_above_200k_tokens"`
+	CacheCreationInputTokenCostAbove200K float64                  `json:"cache_creation_input_token_cost_above_200k_tokens"`
+	CacheReadInputTokenCostAbove200K     float64                  `json:"cache_read_input_token_cost_above_200k_tokens"`
 	ProviderSpecificEntry                *providerSpecificPricing `json:"provider_specific_entry"`
 }
 

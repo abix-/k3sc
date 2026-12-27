@@ -63,18 +63,18 @@ func IsTerminal(phase TaskPhase) bool {
 }
 
 type AgentJobStatus struct {
-	Phase        TaskPhase    `json:"phase,omitempty"`
-	Agent        string       `json:"agent,omitempty"`
-	Slot         int          `json:"slot,omitempty"`
-	Family       string       `json:"family,omitempty"`
-	JobName      string       `json:"jobName,omitempty"`
-	LastError    string       `json:"lastError,omitempty"`
-	FailureCount int          `json:"failureCount,omitempty"`
-	Reported     bool         `json:"reported,omitempty"`   // result comment posted to github
-	LogTail      string       `json:"logTail,omitempty"`    // last meaningful output line
-	NextAction   string       `json:"nextAction,omitempty"` // needs-review, needs-human
-	StartedAt    *metav1.Time `json:"startedAt,omitempty"`
-	FinishedAt   *metav1.Time `json:"finishedAt,omitempty"`
+	Phase          TaskPhase    `json:"phase,omitempty"`
+	Agent          string       `json:"agent,omitempty"`
+	Slot           int          `json:"slot,omitempty"`
+	Family         string       `json:"family,omitempty"`
+	JobName        string       `json:"jobName,omitempty"`
+	LastError      string       `json:"lastError,omitempty"`
+	FailureCount   int          `json:"failureCount,omitempty"`
+	Reported       bool         `json:"reported,omitempty"`   // result comment posted to github
+	LogTail        string       `json:"logTail,omitempty"`    // last meaningful output line
+	NextAction     string       `json:"nextAction,omitempty"` // needs-review, needs-human
+	StartedAt      *metav1.Time `json:"startedAt,omitempty"`
+	FinishedAt     *metav1.Time `json:"finishedAt,omitempty"`
 	Usage          *UsageStats  `json:"usage,omitempty"`
 	SecurityEvents []string     `json:"securityEvents,omitempty"`
 }
@@ -86,8 +86,8 @@ type UsageStats struct {
 	CacheCreationTokens int64    `json:"cacheCreationTokens,omitempty"`
 	CacheReadTokens     int64    `json:"cacheReadTokens,omitempty"`
 	TotalTokens         int64    `json:"totalTokens,omitempty"`
-	CacheHitRate        float64  `json:"cacheHitRate,omitempty"`  // cache_read / total_input
-	OutputRatio         float64  `json:"outputRatio,omitempty"`   // output / total
+	CacheHitRate        float64  `json:"cacheHitRate,omitempty"` // cache_read / total_input
+	OutputRatio         float64  `json:"outputRatio,omitempty"`  // output / total
 	Models              []string `json:"models,omitempty"`
 	Entries             int      `json:"entries,omitempty"`
 }

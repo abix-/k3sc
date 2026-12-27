@@ -6,7 +6,6 @@ import (
 	"time"
 )
 
-
 // Namespace and Repos are set by config.Load() at startup.
 // Defaults here match the config defaults as a safety net.
 var Namespace = "claude-agents"
@@ -119,16 +118,16 @@ func RepoByName(name string) Repo {
 
 // TaskInfo is a TUI-friendly view of an AgentJob CR.
 type TaskInfo struct {
-	Name         string
-	Repo         Repo
-	Issue        int
-	Phase        string // Pending, Running, Succeeded, Failed, Blocked
-	Agent        string
-	Slot         int
-	NextAction   string
-	Started      *time.Time
-	Finished     *time.Time
-	RuntimePhase PodPhase
+	Name           string
+	Repo           Repo
+	Issue          int
+	Phase          string // Pending, Running, Succeeded, Failed, Blocked
+	Agent          string
+	Slot           int
+	NextAction     string
+	Started        *time.Time
+	Finished       *time.Time
+	RuntimePhase   PodPhase
 	LogTail        string
 	Usage          *TaskUsage
 	SecurityEvents []string
